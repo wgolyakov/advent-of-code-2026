@@ -44,13 +44,13 @@ fun main() {
 		for (button in buttons) findNumbersRecurs1(button.press(number), buttons, level + 1, numbers)
 	}
 
-	fun findNumbersRecurs2(number: Int, buttons: List<Button>, level: Int, numbers: MutableSet<Int>) {
+	fun findNumbersRecurs2(number: Int, buttons: List<Button>, numbers: MutableSet<Int>) {
 		if (number in numbers) return
 		numbers.add(number)
 		for (button in buttons) {
 			val candidate = button.press(number)
 			val nextNumber = if (candidate > 9999) number else candidate
-			findNumbersRecurs2(nextNumber, buttons, level + 1, numbers)
+			findNumbersRecurs2(nextNumber, buttons, numbers)
 		}
 	}
 
@@ -64,7 +64,7 @@ fun main() {
 	fun part2(input: List<String>): Int {
 		val buttons = parse(input)
 		val numbers = mutableSetOf<Int>()
-		findNumbersRecurs2(0, buttons, 1, numbers)
+		findNumbersRecurs2(0, buttons, numbers)
 		return numbers.sum()
 	}
 
